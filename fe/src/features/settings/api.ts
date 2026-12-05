@@ -1,10 +1,5 @@
-import {
-  authedRequest,
-  fileForm,
-} from "@/lib/authed-request"
-import type {
-  AppSettings,
-} from "@/contracts"
+import { authedRequest, fileForm } from "@/lib/authed-request"
+import type { AppSettings } from "@/contracts"
 
 export const settingsApi = {
   get: () => authedRequest<AppSettings>("/settings"),

@@ -2,10 +2,7 @@ import { useState } from "react"
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
-import {
-  ListState,
-  Pagination,
-} from "@/components/list-controls"
+import { ListState, Pagination } from "@/components/list-controls"
 import { PageHeader } from "@/components/page"
 import { notificationsApi } from "@/features/notifications/api"
 

@@ -36,10 +36,7 @@ import type {
   CreateAnnouncement,
 } from "@/contracts"
 import { ConfirmAction } from "@/components/confirm-action"
-import {
-  Pagination,
-  TableState,
-} from "@/components/list-controls"
+import { Pagination, TableState } from "@/components/list-controls"
 import { useDebounced } from "@/lib/use-debounced"
 import { PageHeader } from "@/components/page"
 import { RequirePermission } from "@/features/auth/require-permission"

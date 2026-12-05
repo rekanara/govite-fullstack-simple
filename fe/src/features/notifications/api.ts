@@ -1,11 +1,5 @@
-import {
-  authedPage,
-  authedRequest,
-  qs,
-} from "@/lib/authed-request"
-import type {
-  NotificationResponse,
-} from "@/contracts"
+import { authedPage, authedRequest, qs } from "@/lib/authed-request"
+import type { NotificationResponse } from "@/contracts"
 
 export const notificationsApi = {
   list: (p: { page: number; limit: number; unreadOnly?: boolean }) =>

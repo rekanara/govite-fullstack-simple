@@ -22,10 +22,7 @@ import {
   TableHeader,
   TableRow,
 } from "@/components/ui/table"
-import {
-  Pagination,
-  TableState,
-} from "@/components/list-controls"
+import { Pagination, TableState } from "@/components/list-controls"
 import { useDebounced } from "@/lib/use-debounced"
 import { PageHeader } from "@/components/page"
 import { RequirePermission } from "@/features/auth/require-permission"

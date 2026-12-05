@@ -22,9 +22,7 @@ import {
   TableRow,
 } from "@/components/ui/table"
 import { ConfirmAction } from "@/components/confirm-action"
-import {
-  TableState,
-} from "@/components/list-controls"
+import { TableState } from "@/components/list-controls"
 import { PageHeader } from "@/components/page"
 import { RequirePermission } from "@/features/auth/require-permission"
 import { apiKeysApi } from "@/features/integrations/api"

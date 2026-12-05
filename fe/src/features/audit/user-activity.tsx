@@ -4,9 +4,7 @@ import { useQuery } from "@tanstack/react-query"
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { DetailSection } from "@/components/detail-layout"
-import {
-  ListState,
-} from "@/components/list-controls"
+import { ListState } from "@/components/list-controls"
 import { auditApi } from "@/features/audit/api"
 
 const PAGE_SIZE = 10

@@ -1,7 +1,4 @@
-import {
-  authedRequest,
-  fileForm,
-} from "@/lib/authed-request"
+import { authedRequest, fileForm } from "@/lib/authed-request"
 import type {
   AttachmentResponse,
   BackupCodesResponse,

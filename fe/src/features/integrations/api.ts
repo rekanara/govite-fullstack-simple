@@ -1,8 +1,4 @@
-import {
-  authedPage,
-  authedRequest,
-  qs,
-} from "@/lib/authed-request"
+import { authedPage, authedRequest, qs } from "@/lib/authed-request"
 import type {
   ApiKeyResponse,
   CreateApiKeyRequest,
