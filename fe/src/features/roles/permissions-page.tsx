@@ -21,7 +21,7 @@ export function PermissionsPage() {
     <RequirePermission resource="permissions" action="view">
       <PageHeader
         title="Permissions"
-        description="Catalog defined in code (packages/contracts); read-only."
+        description="Catalog defined in code (src/contracts); read-only."
       />
       <Table>
         <TableHeader>
