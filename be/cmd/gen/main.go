@@ -1,7 +1,7 @@
 // Command gen writes the permission catalog and security limits from
-// internal/policy into the frontend contracts package.
+// internal/policy into the frontend contracts folder.
 //
-//	go run ./cmd/gen [out]   default ../fe/packages/contracts/src/generated.ts
+//	go run ./cmd/gen [out]   default ../fe/src/contracts/generated.ts
 package main
 
 import (
@@ -14,7 +14,7 @@ import (
 )
 
 func main() {
-	out := "../fe/packages/contracts/src/generated.ts"
+	out := "../fe/src/contracts/generated.ts"
 	if len(os.Args) > 1 {
 		out = os.Args[1]
 	}

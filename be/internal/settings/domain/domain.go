@@ -6,7 +6,7 @@ import (
 	"strings"
 )
 
-// Settings mirrors AppSettingsSchema in fe/packages/contracts.
+// Settings mirrors AppSettingsSchema in fe/src/contracts.
 type Settings struct {
 	AppName                  string   `json:"appName" validate:"required,min=1,max=100"`
 	Tagline                  *string  `json:"tagline" validate:"omitempty,max=150"`

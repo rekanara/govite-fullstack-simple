@@ -1,5 +1,5 @@
 // Package policy is the single source of truth for the permission catalog and
-// security limits. `make gen` mirrors it into fe/packages/contracts.
+// security limits. `make gen` mirrors it into fe/src/contracts.
 package policy
 
 import (

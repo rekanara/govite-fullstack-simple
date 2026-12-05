@@ -1,4 +1,4 @@
-TEST_DATABASE_URL ?= postgres://app:app@localhost:5436/app_test?sslmode=disable
+TEST_DATABASE_URL ?= postgres://app:app@localhost:5466/app_test?sslmode=disable
 
 .PHONY: dev run build test test-e2e lint migrate seed gen
 
