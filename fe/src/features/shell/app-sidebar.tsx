@@ -1,19 +1,9 @@
 import { Link } from "@tanstack/react-router"
-import {
-  KeyRoundIcon,
-  LayoutDashboardIcon,
-  MegaphoneIcon,
-  ActivityIcon,
-  ScrollTextIcon,
-  SettingsIcon,
-  ShieldIcon,
-  UsersIcon,
-  TerminalIcon,
-  WebhookIcon,
-} from "lucide-react"
-import type { Resource, Action } from "@/contracts"
-import { NavMain, type NavItem } from "@/features/shell/nav-main"
-import { NavUser } from "@/features/shell/nav-user"
+import { useQuery } from "@tanstack/react-query"
+import { AppLogo } from "@/components/app-logo"
+import { NavMain } from "@/features/shell/nav-main"
+import { useNavGroups } from "@/features/shell/nav-items"
+import { systemApi } from "@/features/system/api"
 import { useAuth } from "@/lib/auth-context"
 import { usePublicSettings } from "@/lib/public-settings"
 import {
@@ -26,103 +16,27 @@ import {
   SidebarMenuItem,
 } from "@/components/ui/sidebar"
 
-type Guarded = NavItem & { permission?: [Resource, Action] }
-
-const overview: Guarded[] = [
-  {
-    title: "Dashboard",
-    url: "/admin/dashboard",
-    icon: <LayoutDashboardIcon />,
-  },
-]
-
-const administration: Guarded[] = [
-  {
-    title: "Users",
-    url: "/admin/administration/users",
-    icon: <UsersIcon />,
-    permission: ["users", "manage"],
-  },
-  {
-    title: "Announcements",
-    url: "/admin/administration/announcements",
-    icon: <MegaphoneIcon />,
-    permission: ["announcements", "manage"],
-  },
-  {
-    title: "Roles",
-    url: "/admin/administration/roles",
-    icon: <ShieldIcon />,
-    permission: ["roles", "manage"],
-  },
-  {
-    title: "Permissions",
-    url: "/admin/administration/permissions",
-    icon: <KeyRoundIcon />,
-    permission: ["permissions", "view"],
-  },
-  {
-    title: "Audit log",
-    url: "/admin/administration/audit",
-    icon: <ScrollTextIcon />,
-    permission: ["audit", "view"],
-  },
-  {
-    title: "Webhooks",
-    url: "/admin/administration/webhooks",
-    icon: <WebhookIcon />,
-    permission: ["webhooks", "manage"],
-  },
-  {
-    title: "API keys",
-    url: "/admin/administration/api-keys",
-    icon: <KeyRoundIcon />,
-    permission: ["apiKeys", "manage"],
-  },
-  {
-    title: "Settings",
-    url: "/admin/administration/settings",
-    icon: <SettingsIcon />,
-    permission: ["settings", "manage"],
-  },
-  {
-    title: "System status",
-    url: "/admin/administration/system",
-    icon: <ActivityIcon />,
-    permission: ["settings", "manage"],
-  },
-]
-
 export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
-  const { can } = useAuth()
+  const groups = useNavGroups()
   const settings = usePublicSettings()
   const appName = settings.data?.appName ?? "Rekanara"
   const logoUrl = settings.data?.logoUrl ?? null
-  const visible = (items: Guarded[]) =>
-    items.filter((i) => !i.permission || can(...i.permission))
-  const adminItems = visible(administration)
 
   return (
-    <Sidebar variant="inset" {...props}>
-      <SidebarHeader>
+    <Sidebar {...props}>
+      <SidebarHeader className="h-16 justify-center border-b px-3 py-0">
         <SidebarMenu>
           <SidebarMenuItem>
             <SidebarMenuButton size="lg" asChild>
               <Link to="/admin/dashboard">
-                <div className="flex aspect-square size-8 items-center justify-center rounded-lg bg-sidebar-primary text-sidebar-primary-foreground">
-                  {logoUrl ? (
-                    <img
-                      src={logoUrl}
-                      alt=""
-                      className="size-5 object-contain"
-                    />
-                  ) : (
-                    <TerminalIcon className="size-4" />
-                  )}
-                </div>
-                <div className="grid flex-1 text-left text-sm leading-tight">
-                  <span className="truncate font-medium">{appName}</span>
-                  <span className="truncate text-xs">Admin</span>
+                <AppLogo logoUrl={logoUrl} className="size-7!" />
+                <div className="grid flex-1 text-left leading-tight">
+                  <span className="truncate text-sm font-semibold text-foreground">
+                    {appName}
+                  </span>
+                  <span className="truncate text-2xs text-muted-foreground">
+                    Admin panel
+                  </span>
                 </div>
               </Link>
             </SidebarMenuButton>
@@ -130,14 +44,59 @@ export function AppSidebar(props: React.ComponentProps<typeof Sidebar>) {
         </SidebarMenu>
       </SidebarHeader>
       <SidebarContent>
-        <NavMain label="Overview" items={visible(overview)} />
-        {adminItems.length > 0 && (
-          <NavMain label="Administration" items={adminItems} />
-        )}
+        {groups.map((g) => (
+          <NavMain key={g.label} label={g.label} items={g.items} />
+        ))}
       </SidebarContent>
-      <SidebarFooter>
-        <NavUser />
-      </SidebarFooter>
+      <ServiceStatus />
     </Sidebar>
+  )
+}
+
+// Status + version footer. /system/status needs settings.manage, so other
+// roles see no footer. Shares the System status page's query (and cache).
+function ServiceStatus() {
+  const { can } = useAuth()
+  const allowed = can("settings", "manage")
+  const status = useQuery({
+    queryKey: ["system", "status"],
+    queryFn: systemApi.status,
+    refetchInterval: 60_000,
+    enabled: allowed,
+  })
+  const data = status.data
+  if (!allowed || !data) return null
+  // Same reading as the System status page: an unconfigured Redis reports down.
+  const down = (
+    [
+      ["Database", data.checks.database],
+      ["Redis", data.checks.redis],
+    ] as const
+  )
+    .filter(([, c]) => c.status !== "up")
+    .map(([name]) => name)
+  const healthy = down.length === 0
+
+  return (
+    <SidebarFooter className="mx-2 gap-1 border-t px-2 pt-3 pb-3.5 text-xs">
+      <Link
+        to="/admin/administration/system"
+        className="flex items-center gap-1.5 hover:underline"
+      >
+        <span
+          aria-hidden
+          className={
+            healthy
+              ? "size-[7px] rounded-full bg-success"
+              : "size-[7px] rounded-full bg-warning"
+          }
+        />
+        {healthy ? "All services normal" : `${down.join(", ")} down`}
+      </Link>
+      <span className="text-subtle-foreground">
+        {data.environment}
+        {data.version && ` · ${data.version}`}
+      </span>
+    </SidebarFooter>
   )
 }

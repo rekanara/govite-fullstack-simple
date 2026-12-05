@@ -7,6 +7,29 @@ be/   Go 1.26, Fiber v2, pgx + sqlc, goose migrations
 fe/   one Vite + React app (one package.json, one vite.config.ts)
 ```
 
+![Dashboard](screenshots/dashboard.png)
+
+## Screenshots
+
+The admin uses the Nara theme on top of shadcn/ui: Inter, flat bordered cards, one indigo accent, and a checked dark mode. Theme values live in `fe/src/styles/theme.css`. Names and emails in the screenshots are made-up demo data.
+
+| | |
+| --- | --- |
+| ![Sign in](screenshots/login-light.png) Sign in | ![Users](screenshots/users.png) Users: filters, bulk actions, export/import |
+| ![User detail](screenshots/user-detail.png) User detail | ![Roles](screenshots/roles.png) Roles: permission matrix with scopes |
+| ![Settings](screenshots/settings.png) Settings | ![Audit log](screenshots/audit-log.png) Audit log |
+| ![Announcements](screenshots/announcements.png) Announcements | ![Notifications](screenshots/notifications.png) Notifications |
+| ![System status](screenshots/system-status.png) System status | ![Account](screenshots/account.png) Account: profile, 2FA, sessions |
+| ![Permissions](screenshots/permissions.png) Permission catalog | ![Search](screenshots/search.png) Menu search (Ctrl K) |
+| ![Webhooks](screenshots/webhooks.png) Webhook events | ![API keys](screenshots/api-keys.png) API keys |
+
+Dark mode:
+
+| | |
+| --- | --- |
+| ![Dashboard, dark](screenshots/dashboard-dark.png) Dashboard | ![Users, dark](screenshots/users-dark.png) Users |
+| ![Roles, dark](screenshots/roles-dark.png) Roles | ![Sign in, dark](screenshots/login-dark.png) Sign in |
+
 ## How it differs from govite-fullstack
 
 Same product, same features, same HTTP contract. Only the frontend layout is simpler:
